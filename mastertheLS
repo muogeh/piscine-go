@@ -1,1 +1,2 @@
-ls -ltu --time=atime --quoting-style=none | awk 'NR>1{if(NR>2)printf ","; name=$NF; if($1~/^d/)name=name"/"; printf "%s",name}END{print ""}'
+find . -maxdepth 1 -mindepth 1 ! -name ".*" -printf "%A@ %p\n" | sort -nr | awk '{print $2}' | sed 's|^\./||' | while read f; do [ -d "$f" ] && echo -n "$f/," || echo -n "$f,"; done | sed 's/,$/\n/'
+
