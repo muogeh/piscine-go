@@ -1,0 +1,1 @@
+ls -ltu --time=atime --quoting-style=none | awk 'NR>1{if(NR>2)printf ","; name=$NF; if($1~/^d/)name=name"/"; printf "%s",name}END{print ""}'
