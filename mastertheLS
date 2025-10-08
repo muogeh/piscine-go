@@ -1,2 +1,1 @@
-find . -maxdepth 1 -mindepth 1 ! -name ".*" -printf "%A@ %p\n" | sort -nr | awk '{print $2}' | sed 's|^\./||' | while read f; do [ -d "$f" ] && echo -n "$f/," || echo -n "$f,"; done | sed 's/,$/\n/'
-
+ls -1U --time=atime --sort=time --indicator-style=slash | grep -v '^\.' | paste -sd,
