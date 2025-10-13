@@ -3,32 +3,45 @@ package piscine
 import "github.com/01-edu/z01"
 
 func PrintCombN(n int) {
-	digits := []rune("0123456789") // The possible digits for the combinations
-
-	// Helper function for recursion
-	var generateComb func(start, depth int, comb []rune)
-
-	generateComb = func(start, depth int, comb []rune) {
-		// If we have formed a combination of length n, print it
-		if depth == n {
-			for i := 0; i < n; i++ {
-				z01.PrintRune(comb[i]) // Print each rune (digit)
-			}
-			if start != 10-n { // If it's not the last combination, print a comma and space
-				z01.PrintRune(',')
-				z01.PrintRune(' ')
-			}
-			return
-		}
-
-		// Loop through possible digits starting from 'start' index
-		for i := start; i < 10; i++ {
-			comb[depth] = digits[i]
-			generateComb(i+1, depth+1, comb) // Recurse for the next depth
-		}
+	if n <= 0 {
+		return
 	}
 
-	// Initialize an array to store the current combination
-	comb := make([]rune, n)
-	generateComb(0, 0, comb) // Start recursion from index 0 and depth 0
+	current := make([]rune, n)
+	generateCombinations(current, 0, '0', n)
+	z01.PrintRune('\n')
+}
+
+func generateCombinations(current []rune, pos int, start rune, n int) {
+	if pos == n {
+		// Print the current combination
+		for i := 0; i < n; i++ {
+			z01.PrintRune(current[i])
+		}
+
+		// Check if this is NOT the last combination
+		// Last combination is when all digits are at their maximum
+		// For position i, maximum digit is '9' - (n - 1 - i)
+		isLast := true
+		for i := 0; i < n; i++ {
+			if current[i] != '9'-rune(n-1-i) {
+				isLast = false
+				break
+			}
+		}
+
+		if !isLast {
+			z01.PrintRune(',')
+			z01.PrintRune(' ')
+		}
+		return
+	}
+
+	// The maximum digit for this position
+	maxDigit := '9' - rune(n-1-pos)
+
+	for digit := start; digit <= maxDigit; digit++ {
+		current[pos] = digit
+		generateCombinations(current, pos+1, digit+1, n)
+	}
 }
