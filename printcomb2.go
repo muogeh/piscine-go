@@ -3,22 +3,25 @@ package piscine
 import "github.com/01-edu/z01"
 
 func PrintComb2() {
-	for a := 0; a <= 98; a++ {
-		for b := a + 1; b <= 99; b++ {
-			// Print first number (two digits)
-			z01.PrintRune('0' + rune(a/10))
-			z01.PrintRune('0' + rune(a%10))
+	for i1 := '0'; i1 <= '9'; i1++ {
+		for i2 := '0'; i2 <= '9'; i2++ {
+			for j1 := '0'; j1 <= '9'; j1++ {
+				for j2 := '0'; j2 <= '9'; j2++ {
+					// Compare lexicographically to ensure first number < second number
+					if (i1 < j1) || (i1 == j1 && i2 < j2) {
+						z01.PrintRune(i1)
+						z01.PrintRune(i2)
+						z01.PrintRune(' ')
+						z01.PrintRune(j1)
+						z01.PrintRune(j2)
 
-			z01.PrintRune(' ')
-
-			// Print second number (two digits)
-			z01.PrintRune('0' + rune(b/10))
-			z01.PrintRune('0' + rune(b%10))
-
-			// Don't print comma and space after the last combination (98 99)
-			if a != 98 || b != 99 {
-				z01.PrintRune(',')
-				z01.PrintRune(' ')
+						// Check if this is the last combination (98 99)
+						if !(i1 == '9' && i2 == '8' && j1 == '9' && j2 == '9') {
+							z01.PrintRune(',')
+							z01.PrintRune(' ')
+						}
+					}
+				}
 			}
 		}
 	}
