@@ -6,14 +6,14 @@ func PrintComb2() {
 	for a := 0; a <= 98; a++ {
 		for b := a + 1; b <= 99; b++ {
 			// Print first number (two digits)
-			z01.PrintRune(rune('0' + a/10))
-			z01.PrintRune(rune('0' + a%10))
+			z01.PrintRune('0' + byte(a/10))
+			z01.PrintRune('0' + byte(a%10))
 
 			z01.PrintRune(' ')
 
 			// Print second number (two digits)
-			z01.PrintRune(rune('0' + b/10))
-			z01.PrintRune(rune('0' + b%10))
+			z01.PrintRune('0' + byte(b/10))
+			z01.PrintRune('0' + byte(b%10))
 
 			// Don't print comma and space after the last combination (98 99)
 			if a != 98 || b != 99 {
