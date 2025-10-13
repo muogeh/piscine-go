@@ -1,7 +1,7 @@
 package piscine
 
 func StrRev(s string) string {
-	// Convert string to slice of runes to handle unicode correctly
+	// Convert string to slice of runes to handle Unicode correctly
 	runes := []rune(s)
 
 	// Reverse the slice of runes
