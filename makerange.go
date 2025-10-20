@@ -8,12 +8,12 @@ func MakeRange(min, max int) []int {
 
 	// Calculate the length of the slice
 	length := max - min
-	// Create a slice with the calculated length
-	result := []int{}
+	// Initialize the slice with the exact length
+	result := make([]int, length)
 
-	// Populate the slice with values between min and max (excluding max)
-	for i := min; i < max; i++ {
-		result = append(result, i)
+	// Populate the slice with values from min to max-1
+	for i := 0; i < length; i++ {
+		result[i] = min + i
 	}
 
 	return result
