@@ -3,8 +3,6 @@ package main
 import (
 	"fmt"
 	"os"
-	"sort"
-	"strings"
 
 	"github.com/01-edu/z01"
 )
@@ -22,10 +20,10 @@ func main() {
 	mainStr := ""
 
 	for _, arg := range args {
-		if strings.HasPrefix(arg, "--insert=") {
-			insertStr = strings.TrimPrefix(arg, "--insert=")
-		} else if strings.HasPrefix(arg, "-i=") {
-			insertStr = strings.TrimPrefix(arg, "-i=")
+		if hasPrefix(arg, "--insert=") {
+			insertStr = arg[len("--insert="):]
+		} else if hasPrefix(arg, "-i=") {
+			insertStr = arg[len("-i="):]
 		} else if arg == "--order" || arg == "-o" {
 			orderFlag = true
 		} else {
@@ -33,15 +31,15 @@ func main() {
 		}
 	}
 
-	// Combine mainStr + insertStr
+	// Combine the strings
 	result := mainStr + insertStr
 
-	// Order if --order or -o was used
+	// Sort if --order is set
 	if orderFlag {
 		result = sortString(result)
 	}
 
-	// Print final result (with z01)
+	// Print result using z01
 	for _, r := range result {
 		z01.PrintRune(r)
 	}
@@ -57,14 +55,7 @@ func printHelp() {
 	fmt.Println("         This flag will behave like a boolean, if it is called it will order the argument.")
 }
 
-func sortString(s string) string {
-	runes := []rune(s)
-	sort.Slice(runes, func(i, j int) bool {
-		return runes[i] < runes[j]
-	})
-	return string(runes)
-}
-
+// contains manually checks if a slice has a given string
 func contains(slice []string, val string) bool {
 	for _, v := range slice {
 		if v == val {
@@ -72,4 +63,30 @@ func contains(slice []string, val string) bool {
 		}
 	}
 	return false
+}
+
+// hasPrefix manually checks if a string starts with a given prefix
+func hasPrefix(s, prefix string) bool {
+	if len(s) < len(prefix) {
+		return false
+	}
+	for i := 0; i < len(prefix); i++ {
+		if s[i] != prefix[i] {
+			return false
+		}
+	}
+	return true
+}
+
+// sortString manually sorts a string in ASCII order
+func sortString(s string) string {
+	runes := []rune(s)
+	for i := 0; i < len(runes)-1; i++ {
+		for j := 0; j < len(runes)-i-1; j++ {
+			if runes[j] > runes[j+1] {
+				runes[j], runes[j+1] = runes[j+1], runes[j]
+			}
+		}
+	}
+	return string(runes)
 }
