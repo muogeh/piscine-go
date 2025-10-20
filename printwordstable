@@ -1,0 +1,10 @@
+package piscine
+
+import "fmt"
+
+func PrintWordsTables(a []string) {
+	// Iterate through each element in the slice and print it
+	for _, word := range a {
+		fmt.Println(word)
+	}
+}
