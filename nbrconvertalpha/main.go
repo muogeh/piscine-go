@@ -2,6 +2,7 @@ package main
 
 import (
 	"os"
+
 	"github.com/01-edu/z01"
 )
 
@@ -12,7 +13,7 @@ func main() {
 	}
 
 	upper := false
-	if len(args) > 0 && args[0] == "--upper" {
+	if args[0] == "--upper" {
 		upper = true
 		args = args[1:]
 	}
@@ -20,9 +21,11 @@ func main() {
 	for _, arg := range args {
 		n := atoi(arg)
 		if n >= 1 && n <= 26 {
-			r := rune('a' + n - 1)
+			var r rune
 			if upper {
 				r = rune('A' + n - 1)
+			} else {
+				r = rune('a' + n - 1)
 			}
 			z01.PrintRune(r)
 		} else {
@@ -35,4 +38,10 @@ func main() {
 func atoi(s string) int {
 	n := 0
 	for _, r := range s {
-		if r <
+		if r < '0' || r > '9' {
+			return 0
+		}
+		n = n*10 + int(r-'0')
+	}
+	return n
+}
