@@ -1,62 +1,63 @@
 package main
 
-import "os"
+import (
+	"os"
+)
 
-func atoi(s string) (int, bool) {
-	var res int
-	var neg bool
+func atoi(s string) (int64, bool) {
+	var n int64
+	sign := int64(1)
 
-	if s == "" {
+	if len(s) == 0 {
 		return 0, false
 	}
 
 	if s[0] == '-' {
-		neg = true
+		sign = -1
+		s = s[1:]
+	} else if s[0] == '+' {
 		s = s[1:]
 	}
 
-	for i := 0; i < len(s); i++ {
-		c := s[i]
+	if len(s) == 0 {
+		return 0, false
+	}
+
+	for _, c := range s {
 		if c < '0' || c > '9' {
 			return 0, false
 		}
-		res = res*10 + int(c-'0')
-		if res < 0 {
+		n = n*10 + int64(c-'0')
+		if n*sign > 9223372036854775807 || n*sign < -9223372036854775808 {
 			return 0, false
 		}
 	}
 
-	if neg {
-		return -res, true
-	}
-
-	return res, true
+	return n * sign, true
 }
 
-func itoa(i int) string {
-	if i == 0 {
-		return "0"
+func printInt(n int64) {
+	if n == 0 {
+		os.Stdout.WriteString("0\n")
+		return
 	}
-
-	neg := false
-	if i < 0 {
-		neg = true
-		i = -i
-	}
-
-	buf := make([]byte, 0, 20)
-
-	for i > 0 {
-		digit := i % 10
-		buf = append([]byte{'0' + byte(digit)}, buf...)
-		i /= 10
-	}
-
+	var buf [20]byte
+	i := len(buf)
+	neg := n < 0
 	if neg {
-		buf = append([]byte{'-'}, buf...)
+		n = -n
 	}
-
-	return string(buf)
+	for n > 0 {
+		i--
+		buf[i] = byte('0' + n%10)
+		n /= 10
+	}
+	if neg {
+		i--
+		buf[i] = '-'
+	}
+	os.Stdout.Write(buf[i:])
+	os.Stdout.WriteString("\n")
 }
 
 func main() {
@@ -64,53 +65,46 @@ func main() {
 		return
 	}
 
-	val1, ok1 := atoi(os.Args[1])
-	val2, ok2 := atoi(os.Args[3])
+	a, ok1 := atoi(os.Args[1])
+	op := os.Args[2]
+	b, ok2 := atoi(os.Args[3])
 
 	if !ok1 || !ok2 {
 		return
 	}
 
-	operator := os.Args[2]
-
-	if operator != "+" && operator != "-" && operator != "*" && operator != "/" && operator != "%" {
-		return
-	}
-
-	if operator == "/" && val2 == 0 {
-		os.Stdout.WriteString("No division by 0\n")
-		return
-	}
-
-	if operator == "%" && val2 == 0 {
-		os.Stdout.WriteString("No modulo by 0\n")
-		return
-	}
-
-	switch operator {
+	var result int64
+	switch op {
 	case "+":
-		result := val1 + val2
-		if (val1 > 0 && val2 > 0 && result < 0) || (val1 < 0 && val2 < 0 && result > 0) {
+		result = a + b
+		if (b > 0 && result < a) || (b < 0 && result > a) {
 			return
 		}
-		os.Stdout.WriteString(itoa(result) + "\n")
 	case "-":
-		result := val1 - val2
-		if (val1 > 0 && val2 < 0 && result < 0) || (val1 < 0 && val2 > 0 && result > 0) {
+		result = a - b
+		if (b < 0 && result < a) || (b > 0 && result > a) {
 			return
 		}
-		os.Stdout.WriteString(itoa(result) + "\n")
 	case "*":
-		result := val1 * val2
-		if (val2 != 0 && result/val2 != val1) || (val1 == -1 && val2 == -9223372036854775808) {
+		if a != 0 && (a*b)/a != b {
 			return
 		}
-		os.Stdout.WriteString(itoa(result) + "\n")
+		result = a * b
 	case "/":
-		result := val1 / val2
-		os.Stdout.WriteString(itoa(result) + "\n")
+		if b == 0 {
+			os.Stdout.WriteString("No division by 0\n")
+			return
+		}
+		result = a / b
 	case "%":
-		result := val1 % val2
-		os.Stdout.WriteString(itoa(result) + "\n")
+		if b == 0 {
+			os.Stdout.WriteString("No modulo by 0\n")
+			return
+		}
+		result = a % b
+	default:
+		return
 	}
+
+	printInt(result)
 }
