@@ -1,7 +1,7 @@
 package piscine
 
 func LoafOfBread(str string) string {
-	// Step 1: Remove spaces for counting
+	// Step 1: Remove spaces
 	clean := ""
 	for _, r := range str {
 		if r != ' ' {
@@ -9,34 +9,18 @@ func LoafOfBread(str string) string {
 		}
 	}
 
+	// Step 2: Check length
 	if len(clean) < 5 {
 		return "Invalid Output\n"
 	}
 
+	// Step 3: Build result
 	result := ""
-	count := 0
-	skipped := 0
-
-	for i := 0; i < len(str); i++ {
-		r := str[i]
-		if r == ' ' {
-			continue
-		}
-		if count == 5 {
-			// Skip next non-space character
-			for skipped < len(str) {
-				skipped++
-				if str[skipped] != ' ' {
-					break
-				}
-			}
-			result += " "
-			count = 0
-			i = skipped - 1
-			continue
-		}
-		result += string(r)
-		count++
+	i := 0
+	for i+5 <= len(clean) {
+		result += clean[i:i+5] + " "
+		i += 6 // skip the 6th character
 	}
-	return result + "\n"
+
+	return result[:len(result)-1] + "\n" // remove trailing space, add newline
 }
