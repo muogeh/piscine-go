@@ -1,53 +1,38 @@
 package piscine
 
 func LoafOfBread(str string) string {
-	if len(str) == 0 {
-		return "Invalid Output\n"
+	var f []rune
+	s := str
+	if s == "" {
+		f = append(f, '\n')
+		return string(f)
 	}
 
-	result := ""
-	count := 0
-	skipNext := false
-	nonSpaceCount := 0
-
-	// First, count non-space characters to check if we have at least 5
-	for _, char := range str {
-		if char != ' ' {
-			nonSpaceCount++
-		}
+	if len(s) < 5 {
+		f = append(f, []rune("Invalid Output\n")...)
+		return string(f)
 	}
 
-	if nonSpaceCount < 5 {
-		return "Invalid Output\n"
-	}
-
-	for i := 0; i < len(str); i++ {
-		char := rune(str[i])
-
-		if char == ' ' {
-			continue // Skip spaces
-		}
-
-		if skipNext {
-			skipNext = false
+	j := 0
+	for i := 0; i < len(s); i++ {
+		if j < 5 && rune(s[i]) == ' ' {
 			continue
 		}
-
-		result += string(char)
-		count++
-
-		if count == 5 {
-			result += " "
-			count = 0
-			skipNext = true
+		if j == 5 {
+			if i != len(s)-1 && s[i+1] == ' ' {
+				continue
+			}
+			if i == len(s)-1 {
+				break
+			}
+			f = append(f, ' ')
+			j = 0
+			continue
 		}
+		f = append(f, rune(s[i]))
+		j++
 	}
 
-	// Remove trailing space if it exists and add newline
-	if len(result) > 0 && result[len(result)-1] == ' ' {
-		result = result[:len(result)-1]
-	}
-	result += "\n"
-
-	return result
+	f = append(f, '\n')
+	return string(f)
 }
