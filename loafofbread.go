@@ -11,7 +11,7 @@ func LoafOfBread(str string) string {
 		}
 		if skipping {
 			skipping = false
-			continue // skip the 6th character
+			continue // skip the 6th non-space character
 		}
 		result += string(r)
 		count++
@@ -22,11 +22,15 @@ func LoafOfBread(str string) string {
 		}
 	}
 
-	if count == 0 && len(result) > 0 {
-		return result[:len(result)-1] + "\n" // remove trailing space
-	}
-	if count < 5 && len(result) < 5 {
+	// If fewer than 5 non-space characters were ever collected
+	if len(result) == 0 {
 		return "Invalid Output\n"
+	}
+
+	// Trim trailing space and add newline
+	if result[len(result)-1] == ' ' {
+		result = result[:len(result)-1]
 	}
 	return result + "\n"
 }
+ss
