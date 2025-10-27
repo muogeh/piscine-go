@@ -22,5 +22,9 @@ func LoafOfBread(str string) string {
 		i += 6 // skip the 6th character
 	}
 
-	return result[:len(result)-1] + "\n" // remove trailing space, add newline
+	// Step 4: Trim trailing space and add newline
+	if len(result) > 0 && result[len(result)-1] == ' ' {
+		result = result[:len(result)-1]
+	}
+	return result + "\n"
 }
